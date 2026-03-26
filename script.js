@@ -141,11 +141,33 @@ class Game {
                 this.player.jump();
             }
         });
-        
+
         document.addEventListener('keyup', (e) => {
             this.keys[e.code] = false;
         });
-        
+
+        // タッチコントロール
+        const touchLeft = document.getElementById('touchLeft');
+        const touchRight = document.getElementById('touchRight');
+        const touchJump = document.getElementById('touchJump');
+
+        const setKey = (key, value) => { this.keys[key] = value; };
+
+        touchLeft.addEventListener('touchstart', (e) => { e.preventDefault(); setKey('ArrowLeft', true); }, { passive: false });
+        touchLeft.addEventListener('touchend', (e) => { e.preventDefault(); setKey('ArrowLeft', false); }, { passive: false });
+        touchLeft.addEventListener('mousedown', () => setKey('ArrowLeft', true));
+        touchLeft.addEventListener('mouseup', () => setKey('ArrowLeft', false));
+        touchLeft.addEventListener('mouseleave', () => setKey('ArrowLeft', false));
+
+        touchRight.addEventListener('touchstart', (e) => { e.preventDefault(); setKey('ArrowRight', true); }, { passive: false });
+        touchRight.addEventListener('touchend', (e) => { e.preventDefault(); setKey('ArrowRight', false); }, { passive: false });
+        touchRight.addEventListener('mousedown', () => setKey('ArrowRight', true));
+        touchRight.addEventListener('mouseup', () => setKey('ArrowRight', false));
+        touchRight.addEventListener('mouseleave', () => setKey('ArrowRight', false));
+
+        touchJump.addEventListener('touchstart', (e) => { e.preventDefault(); this.player.jump(); }, { passive: false });
+        touchJump.addEventListener('mousedown', () => this.player.jump());
+
         document.getElementById('startGame').addEventListener('click', () => this.start());
         document.getElementById('pauseGame').addEventListener('click', () => this.togglePause());
     }
